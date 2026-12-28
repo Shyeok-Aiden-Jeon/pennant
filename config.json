@@ -1,7 +1,14 @@
 {
   "year": 2026,
-  "standingsUrl": "./standings.json",
+  "seasonStatus": "FINAL",
+  "entryFee": 10,
+  "tieSplit": true,
+  "prizeMode": "amount",
   "prizes": [40, 20, 15, 5],
+  "standingsUrl": "./standings.json",
+  "archive": [
+    { "label": "2026 최종 (v1 원본)", "url": "./archive/2026/" }
+  ],
   "people": [
     { "name": "최원진", "own": "KIA",  "pred": ["LG","한화","삼성","SSG","두산","KT","NC","KIA","롯데","키움"] },
     { "name": "이경준", "own": "롯데", "pred": ["LG","삼성","한화","두산","SSG","KT","NC","KIA","롯데","키움"] },

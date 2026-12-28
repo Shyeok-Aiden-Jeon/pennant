@@ -77,8 +77,25 @@ def scrape():
         raise RuntimeError(f"팀 10개를 모두 수집하지 못했습니다. 수집됨: {sorted(teams)}")
     return teams
 
+def load_existing(path="standings.json"):
+    """기존 standings.json의 teams를 {팀: {w,d,l}} 형태로 읽는다. 없거나 깨져 있으면 None."""
+    try:
+        with open(path, encoding="utf-8") as f:
+            data = json.load(f)
+        raw = data.get("teams") or {}
+        return {k: {"w": int(v.get("w", 0)), "d": int(v.get("d", 0)), "l": int(v.get("l", 0))}
+                for k, v in raw.items() if isinstance(v, dict)}
+    except Exception:
+        return None
+
+
 def main():
     teams = scrape()
+    # 기존 값과 팀별 승·무·패가 똑같으면 파일을 건드리지 않는다(불필요한 커밋·Pages 재배포 방지).
+    existing = load_existing()
+    if existing is not None and existing == teams:
+        print("NO CHANGE")
+        return
     kst = zoneinfo.ZoneInfo("Asia/Seoul")
     now = datetime.datetime.now(kst)
     out = {
